@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agregar Producto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>➕ Agregar Producto</h1>
+    <button class="btn-dark" onclick="window.close()">Cerrar</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="productForm" autocomplete="off">
+        <div class="col">
+          <label>Departamento</label>
+          <select id="name" required>
+            <option value="" disabled selected>Seleccione un departamento</option>
+            <option value="almacen">Almacén</option>
+            <option value="lavanderia">Lavandería</option>
+            <option value="mantenimiento">Mantenimiento</option>
+            <option value="biomedica">Biomédica</option>
+            <option value="contabilidad">Contabilidad</option>
+            <option value="compras">Compras</option>
+            <option value="administracion">Administración</option>
+          </select>
+
+          <input type="text" id="code" placeholder="Código (Marbet)" required/>
+          <input type="number" id="stock" placeholder="Cantidad" min="0" required />
+          <input type="text" id="category" placeholder="Categoría"/>
+          <input type="text" id="price" placeholder="Precio"/>
+          <input type="text" id="location" placeholder="Ubicación"/>
+          <input type="text" id="supplier" placeholder="Proveedor"/>
+          <input type="date" id="dateEntry"/>
+
+          <button type="submit" class="btn">Guardar Producto</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('productForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const product = {
+        name: document.getElementById('name').value,
+        code: document.getElementById('code').value,
+        stock: document.getElementById('stock').value,
+        category: document.getElementById('category').value,
+        price: document.getElementById('price').value,
+        location: document.getElementById('location').value,
+        supplier: document.getElementById('supplier').value,
+        dateEntry: document.getElementById('dateEntry').value
+      };
+
+      let products = JSON.parse(localStorage.getItem('products')) || [];
+      products.push(product);
+      localStorage.setItem('products', JSON.stringify(products));
+
+      alert('✅ Producto agregado con éxito');
+      window.opener.location.reload();
+      window.close();
+    });
+  </script>
+</body>
+</html>
